@@ -1,0 +1,273 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: rgb(245, 240, 232);
+    color: rgb(39, 36, 36);
+}
+
+/* NAVBAR & FRAGMENTS */
+
+
+.goback {
+    margin-top: 50px;
+    text-align: center;
+}
+
+
+
+/* DASHBOARD CONTAINER */
+.dashB {
+    background: linear-gradient(rgba(239, 221, 185, 0.65)), url('Pic.jpg');
+    background-size: cover;
+    background-position: center;
+    min-height: 85vh;
+    padding: 35px 40px 60px 40px;
+    border-bottom: 16px solid rgb(127, 26, 31);
+}
+
+/* HEADINGS & SUBTITLES */
+.dashbrd {
+    margin: 30px 0 6px 0;
+    color: rgb(127, 26, 31);
+    border-left: 6px solid rgb(127, 26, 31);
+    padding: 2px 14px;
+    font-size: 28px;
+}
+
+.dash-subtitle {
+    margin: 0 0 28px 20px;
+    color: rgb(127, 26, 31);
+    font-size: 15px;
+}
+
+/* STAT CARDS ROW */
+.Allnum {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    justify-content: space-between;
+    padding: 22px;
+    background-color: rgb(127, 26, 31);
+    border-radius: 14px;
+    margin-bottom: 50px;
+}
+
+.DBox {
+    flex: 1;
+    min-width: 130px;
+    background-color: rgb(241, 229, 208);
+    padding: 16px 18px;
+    color: rgb(127, 26, 31);
+    border: 4px double rgb(127, 26, 31);
+    border-radius: 12px;
+    transition: transform 0.2s ease;
+}
+
+.category {
+    font-style: italic;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: rgb(95, 25, 29);
+}
+
+.number {
+    text-align: center;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+/* RECENTLY ADDED SECTION */
+.Recentlyadded {
+    margin: 60px 0 18px 0;
+    color: rgb(127, 26, 31);
+    border-left: 6px solid rgb(127, 26, 31);
+    padding: 2px 14px;
+    font-size: 22px;
+}
+
+.student_section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 32px;
+    width: 100%;
+    margin-bottom: 60px;
+}
+
+/* TABLE STYLING */
+.table-wrapper {
+    flex: 1;
+    overflow-x: auto;
+    border-radius: 3px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: rgb(241, 229, 208);
+    border: 2px solid rgb(127, 26, 31);
+    color: rgb(39, 36, 36);
+}
+
+th {
+    background-color: rgb(127, 26, 31);
+    color: rgba(245, 238, 226, 0.95);
+    padding: 14px 15px;
+    font-size: 16px;
+    text-align: left;
+}
+
+td {
+    padding: 13px 15px;
+    border-bottom: 1px solid rgba(127, 26, 31, 0.25);
+    font-size: 15px;
+}
+
+tr:nth-child(even) {
+    background-color: rgba(225, 212, 192, 0.45);
+}
+
+tbody tr:hover {
+    background-color: rgba(196, 56, 63, 0.14);
+}
+
+/* QUICK ACTIONS SIDEBAR */
+.opp {
+    background-color: rgb(127, 26, 31);
+    color: rgb(241, 229, 208);
+    border-radius: 3px;
+    width: 28%;
+    min-width: 260px;
+    flex: 0 0 auto;
+    padding-bottom: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+}
+
+.operations {
+    background-color: rgb(241, 229, 208);
+    margin: 0 0 10px 0;
+    text-align: center;
+    padding: 12px;
+    font-size: 19px;
+    color: rgb(127, 26, 31);
+    border-bottom: 5px double rgb(127, 26, 31);
+    border-top: 3px solid rgb(127, 26, 31);
+}
+
+.opp-desc {
+    font-size: 13px;
+    text-align: center;
+    margin: 0 16px 14px 16px;
+    color: rgba(245, 238, 226, 0.8);
+}
+
+.opplinks {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 18px;
+}
+
+.opplinks a {
+    display: block;
+    color: rgba(245, 238, 226, 0.95);
+    text-decoration: none;
+    font-size: 15px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, padding-left 0.2s ease;
+}
+
+.opplinks a:hover {
+    background-color: rgba(245, 238, 226, 0.16);
+    padding-left: 16px;
+    cursor: pointer;
+}
+
+/* RESPONSIVE STACKING FOR SMALLER SCREENS */
+@media (max-width: 900px) {
+    .student_section {
+        flex-direction: column;
+    }
+
+    .opp {
+        width: 100%;
+    }
+}
+
+/* BOTTOM TOP 4 DEPARTMENTS & COURSES SECTION */
+.academic_section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 32px;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.academic-card {
+    flex: 1;
+    min-width: 300px;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgb(127, 26, 31);
+    color: rgba(245, 238, 226, 0.95);
+    padding: 12px 16px;
+    border-radius: 10px 10px 0 0;
+    border-bottom: 3px solid rgb(241, 229, 208);
+    border-top: 3px solid rgb(241, 229, 208);
+}
+
+.card-header h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.badge-note {
+    font-size: 14px;
+    font-style: italic;
+    color: rgba(245, 238, 226, 0.8);
+}
+
+.field-error {
+    display: block;
+    color: rgb(127, 26, 31);
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.alert-error {
+    background-color: rgba(196, 56, 63, 0.14);
+    border-left: 4px solid rgb(127, 26, 31);
+    color: rgb(127, 26, 31);
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    border-radius: 6px;
+}
+
+.alert-success {
+    background-color: rgba(34, 120, 74, 0.14);
+    border-left: 4px solid rgb(34, 120, 74);
+    color: rgb(25, 88, 54);
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    border-radius: 6px;
+}
+
+@media (max-width: 900px) {
+    .academic_section {
+        flex-direction: column;
+    }
+
+    .academic-card {
+        width: 100%;
+    }
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETSS | Register Courses for Student</title>
+    <link rel="stylesheet" th:href="@{/css/fragment.css}" />
+    <link rel="stylesheet" th:href="@{/css/registercourse.css}" />
+</head>
+<body>
+    <div th:replace="~{fragments :: navbar}"></div>
+
+    <div class="operationarea">
+        <div class="student-banner">
+            <h1 class="reg-title" th:text="${'REGISTER COURSES - ' + student.firstName + ' ' + student.lastName}">REGISTER COURSES</h1>
+            <div class="student-meta">
+                <span>Student ID: <strong th:text="${student.id}">1</strong></span>
+                <span>Email: <strong th:text="${student.email}">student@example.com</strong></span>
+                <span>Level: <strong th:text="${student.level}">300LVL</strong></span>
+                <span>Department: <strong th:text="${departmentName}">Computer Engineering</strong></span>
+            </div>
+        </div>
+
+        <div th:if="${errorMessage}" class="error" th:text="${errorMessage}"></div>
+        <div th:if="${successMessage}" class="success" th:text="${successMessage}"></div>
+
+        <div class="container">
+            <h2 class="reg-card-header">SELECT A COURSE TO REGISTER</h2>
+            <form th:action="@{/AETSS/studentMG/students/{id}/register-course(id=${student.id})}"
+                  method="post">
+                <div class="field-group">
+                    <label for="courseCodeSelect">Available Courses</label>
+                    <select id="courseCodeSelect" class="enter" name="courseCode" required>
+                        <option value="">-- Choose a course --</option>
+                        <option th:each="c : ${allCourses}"
+                                th:value="${c.courseCode}"
+                                th:text="${c.courseCode + ' - ' + c.courseTitle + ' (' + c.creditUnits + ' Units)'}">
+                            CPE301 - Digital Systems Design (3 Units)
+                        </option>
+                    </select>
+                </div>
+
+                <button type="submit">Register Course</button>
+            </form>
+        </div>
+
+        <h2 class="section-heading">REGISTERED COURSES</h2>
+
+        <div class="reg-table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Course Code</th>
+                        <th>Course Title</th>
+                        <th>Credit Units</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="rc : ${registeredCourses}">
+                        <td class="code-col" th:text="${rc.courseCode}">CPE301</td>
+                        <td th:text="${rc.courseTitle}">Digital Systems Design</td>
+                        <td th:text="${rc.creditUnits}">3</td>
+                        <td>
+                            <form th:action="@{/AETSS/studentMG/students/{id}/unregister-course(id=${student.id})}"
+                                  method="post"
+                                  style="display:inline;">
+                                <input type="hidden" name="courseCode" th:value="${rc.courseCode}" />
+                                <button type="submit" class="drop-btn">Remove</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(registeredCourses)}">
+                        <td colspan="4" style="text-align: center;">No courses registered for this student yet.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="reg-links">
+            <a class="link-btn" th:href="@{/AETSS/studentMG/students/register-course-page}">Choose Another Student ID</a>
+            <a class="link-plain" th:href="@{/AETSS/studentMG/students/{id}(id=${student.id})}">View Student Details</a>
+        </div>
+
+        <div th:replace="~{fragments :: goback}"></div>
+    </div>
+
+    <div th:replace="~{fragments :: footer}"></div>
+    <script th:src="@{/js/student.js}"></script>
+</body>
+</html>
