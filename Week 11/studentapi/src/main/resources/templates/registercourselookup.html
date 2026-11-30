@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETSS | Register Course - Enter Student ID</title>
+    <link rel="stylesheet" th:href="@{/css/fragment.css}" />
+    <link rel="stylesheet" th:href="@{/css/registercourse.css}" />
+</head>
+<body>
+    <div th:replace="~{fragments :: navbar}"></div>
+
+    <div class="operationarea">
+        <h1>REGISTER COURSE</h1>
+
+        <div class="container">
+            <div th:if="${errorMessage}" class="error" th:text="${errorMessage}"></div>
+            <div th:if="${successMessage}" class="success" th:text="${successMessage}"></div>
+
+            <form th:action="@{/AETSS/studentMG/students/register-course-search}" method="get">
+                <div class="field-group">
+                    <label for="studentIdInput">Enter Student ID</label>
+                    <input id="studentIdInput"
+                           class="enter"
+                           type="number"
+                           name="id"
+                           min="1"
+                           required
+                           th:value="${enteredId}"
+                           placeholder="e.g. 101" />
+                </div>
+
+                <button type="submit">Continue</button>
+            </form>
+        </div>
+
+        <div th:replace="~{fragments :: goback}"></div>
+    </div>
+
+    <div th:replace="~{fragments :: footer}"></div>
+    <script th:src="@{/js/student.js}"></script>
+</body>
+</html>

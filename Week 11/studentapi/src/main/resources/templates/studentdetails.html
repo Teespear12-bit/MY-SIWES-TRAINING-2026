@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETSS | Student Details</title>
+    <link rel="stylesheet" th:href="@{/css/fragment.css}" />
+    <link rel="stylesheet" th:href="@{/css/detail.css}" />
+</head>
+<body>
+    <div th:replace="~{fragments :: navbar}"></div>
+
+    <div class="detail-page">
+        <div class="detail-banner">
+            <h1 class="detail-title" th:text="${student.firstName + ' ' + student.lastName}">STUDENT DETAILS</h1>
+            <div class="detail-meta">
+                <span>Student ID: <strong th:text="${student.id}">1</strong></span>
+                <span>Email: <strong th:text="${student.email}">student@example.com</strong></span>
+                <span>Level: <strong th:text="${student.level}">300LVL</strong></span>
+                <span>Department: <strong th:text="${departmentName}">Computer Engineering</strong></span>
+                <span>Courses Offered: <strong th:text="${courseCount}">0</strong></span>
+            </div>
+        </div>
+
+        <h2 class="roster-heading">REGISTERED COURSES</h2>
+
+        <div class="detail-table-wrap">
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>Course Code</th>
+                        <th>Course Title</th>
+                        <th>Credit Units</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="c : ${registeredCourses}">
+                        <td th:text="${c.courseCode}">CPE301</td>
+                        <td th:text="${c.courseTitle}">Digital Systems Design</td>
+                        <td th:text="${c.creditUnits}">3</td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(registeredCourses)}">
+                        <td colspan="3" style="text-align: center;">No courses registered for this student yet.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="detail-actions">
+            <a class="btn-primary" th:href="@{/AETSS/studentMG/students/{id}/register-course(id=${student.id})}">Register Courses</a>
+            <a class="btn-secondary" th:href="@{/AETSS/studentMG/students/edit/{id}(id=${student.id})}">Edit Student</a>
+        </div>
+
+        <div th:replace="~{fragments :: goback}"></div>
+    </div>
+
+    <div th:replace="~{fragments :: footer}"></div>
+    <script th:src="@{/js/student.js}"></script>
+</body>
+</html>

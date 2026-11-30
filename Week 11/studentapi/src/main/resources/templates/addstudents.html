@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETSS | Add Student</title>
+    <link rel="stylesheet" th:href="@{/css/fragment.css}" />
+    <link rel="stylesheet" th:href="@{/css/addstudents.css}" />
+</head>
+<body>
+    <div th:replace="~{fragments :: navbar}"></div>
+
+    <div class="operationarea">
+        <h1>ADD STUDENT</h1>
+
+        <div class="container">
+            <div th:if="${errorMessage}" class="error" th:text="${errorMessage}"></div>
+            <div th:if="${successMessage}" class="success" th:text="${successMessage}"></div>
+
+            <form th:action="@{/AETSS/studentMG/students/new}" th:object="${student}" method="post">
+                <div class="field-group">
+                    <label for="firstName">First Name</label>
+                    <input id="firstName" class="enter" type="text" th:field="*{firstName}" required />
+                    <div class="error" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></div>
+                </div>
+
+                <div class="field-group">
+                    <label for="lastName">Last Name</label>
+                    <input id="lastName" class="enter" type="text" th:field="*{lastName}" required />
+                    <div class="error" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></div>
+                </div>
+
+                <div class="field-group">
+                    <label for="email">Email</label>
+                    <input id="email" class="enter" type="email" th:field="*{email}" required />
+                    <div class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                </div>
+
+                <div class="field-group">
+                    <label for="level">Level</label>
+                    <select id="level" class="enter" th:field="*{level}" required>
+                        <option value="">-- Select Level --</option>
+                        <option value="100LVL">100LVL</option>
+                        <option value="200LVL">200LVL</option>
+                        <option value="300LVL">300LVL</option>
+                        <option value="400LVL">400LVL</option>
+                        <option value="500LVL">500LVL</option>
+                    </select>
+                    <div class="error" th:if="${#fields.hasErrors('level')}" th:errors="*{level}"></div>
+                </div>
+
+                <div class="field-group">
+                    <label for="departmentId">Department</label>
+                    <select id="departmentId" class="enter" th:field="*{departmentId}" required>
+                        <option value="">-- Select Department --</option>
+                        <option th:each="dept : ${departments}"
+                                th:value="${dept.deptId}"
+                                th:text="${dept.deptName}">
+                            Computer Engineering
+                        </option>
+                    </select>
+                    <div class="error" th:if="${#fields.hasErrors('departmentId')}" th:errors="*{departmentId}"></div>
+                </div>
+
+                <button type="submit" class="add">Add Student</button>
+            </form>
+        </div>
+
+        <div th:replace="~{fragments :: goback}"></div>
+    </div>
+
+    <div th:replace="~{fragments :: footer}"></div>
+    <script th:src="@{/js/student.js}"></script>
+</body>
+</html>
