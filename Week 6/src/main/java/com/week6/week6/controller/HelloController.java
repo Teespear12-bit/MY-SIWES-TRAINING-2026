@@ -1,4 +1,4 @@
-package com.week6.week6.controller;
+package com.week6.controller;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;

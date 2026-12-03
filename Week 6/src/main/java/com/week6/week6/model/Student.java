@@ -1,4 +1,4 @@
-package com.week6.week6.model;
+package com.week6.model;
 
 public class Student {
     private int id;
