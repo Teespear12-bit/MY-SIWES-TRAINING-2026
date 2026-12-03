@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETSS | Course Details</title>
+    <link rel="stylesheet" th:href="@{/css/fragment.css}" />
+    <link rel="stylesheet" th:href="@{/css/detail.css}" />
+</head>
+<body>
+    <div th:replace="~{fragments :: navbar}"></div>
+
+    <div class="detail-page">
+        <div class="detail-banner">
+            <h1 class="detail-title" th:text="${course.courseCode + ' - ' + course.courseTitle}">COURSE DETAILS</h1>
+            <div class="detail-meta">
+                <span>Credit Units: <strong th:text="${course.creditUnits}">3</strong></span>
+                <span>
+                    Department:
+                    <a th:if="${course.department != null}"
+                       th:href="@{/AETSS/studentMG/departments/{id}(id=${course.department.deptId})}"
+                       th:text="${course.department.deptName}">Computer Engineering</a>
+                    <strong th:if="${course.department == null}">Unassigned</strong>
+                    (ID: <span th:text="${course.department != null ? course.department.deptId : '-'}">1</span>)
+                </span>
+                <span>Number of Students: <strong th:text="${studentCount}">0</strong></span>
+            </div>
+        </div>
+
+        <h2 class="roster-heading">STUDENTS OFFERING THIS COURSE</h2>
+
+        <div class="detail-table-wrap">
+            <table id="courseStudentsTable" border="1">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Level</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="stu : ${registeredStudents}">
+                        <td th:text="${stu.firstName + ' ' + stu.lastName}">Elisha Awotunde</td>
+                        <td th:text="${stu.email}">elisha@example.com</td>
+                        <td th:text="${stu.lvl}">300LVL</td>
+                    </tr>
+                    <tr data-empty-row="true" th:if="${#lists.isEmpty(registeredStudents)}">
+                        <td colspan="3" style="text-align: center;">No students registered for this course yet.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="detail-actions">
+            <a class="btn-primary" th:href="@{/AETSS/studentMG/courses/edit/{code}(code=${course.courseCode})}">Edit Course</a>
+            <a class="btn-secondary" th:href="@{/AETSS/studentMG/courses}">&rarr; Back to Courses</a>
+        </div>
+
+        <div th:replace="~{fragments :: goback}"></div>
+    </div>
+
+    <div th:replace="~{fragments :: footer}"></div>
+    <script th:src="@{/js/academic.js}"></script>
+</body>
+</html>
