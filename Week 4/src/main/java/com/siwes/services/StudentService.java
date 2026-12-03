@@ -1,7 +1,9 @@
-package com.student;
+package com.siwes.services;
 
 import java.util.ArrayList;
 import java.util.List;
+import com.siwes.entities.Department;
+import com.siwes.entities.Student;
 
 public class StudentService {
     private List<Student> students = new ArrayList<>();

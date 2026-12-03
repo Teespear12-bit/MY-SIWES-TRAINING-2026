@@ -1,4 +1,4 @@
-package com.student;
+package com.siwes.entities;
 
 public class Student {
     private int id;
@@ -52,6 +52,7 @@ public class Student {
     }
 
     public void setDepartment(Department department) {
+        // Accessing the name of the department
         this.department = department;
     }
 

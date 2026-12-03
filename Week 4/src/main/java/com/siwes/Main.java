@@ -1,16 +1,18 @@
-package com.student;
+package com.siwes;
 
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
-
+import com.siwes.entities.Department;
+import com.siwes.services.StudentService;
 
 public class Main {
+
     private static StudentService studentService = new StudentService();
     private static Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
-        boolean exitFlag = false;
+         boolean exitFlag = false;
 
         while (!exitFlag) {
             displayMenu();
@@ -106,4 +108,5 @@ public class Main {
             }
         }
     }
+
 }

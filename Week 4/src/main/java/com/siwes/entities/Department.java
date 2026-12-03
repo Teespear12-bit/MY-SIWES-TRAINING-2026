@@ -1,4 +1,4 @@
-package com.student;
+package com.siwes.entities;
 
 public class Department {
     private int deptId;
@@ -17,7 +17,7 @@ public class Department {
         this.deptId = deptId;
     }
 
-    public String getDeptName() {
+    protected String getDeptName() {
         return deptName;
     }
 
