@@ -2,7 +2,6 @@ package com.siwes;
 
 import java.util.InputMismatchException;
 import java.util.Scanner;
-
 import com.siwes.entities.Department;
 import com.siwes.services.StudentService;
 
