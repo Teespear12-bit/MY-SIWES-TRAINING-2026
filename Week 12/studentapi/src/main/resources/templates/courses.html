@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETSS | Courses</title>
+    <link rel="stylesheet" th:href="@{/css/fragment.css}" />
+    <link rel="stylesheet" th:href="@{/css/courses.css}" />
+</head>
+<body>
+    <div th:replace="~{fragments :: navbar}"></div>
+
+    <div class="course-container">
+        <div class="page-top">
+            <div>
+                <h1 class="page-title">COURSES</h1>
+                <p class="page-subtitle">Browse courses, filter by department, and view registered students.</p>
+            </div>
+
+            <div class="top-actions">
+                <div class="total-badge">
+                    <span class="badge-label">Showing</span>
+                    <span class="badge-count" th:text="${#lists.size(courses)}">0</span>
+                </div>
+                <a class="add-course-btn" th:href="@{/AETSS/studentMG/courses/add}">+ Add Course</a>
+            </div>
+        </div>
+
+        <div th:if="${successMessage}" class="alert-success" th:text="${successMessage}"></div>
+        <div th:if="${errorMessage}" class="alert-error" th:text="${errorMessage}"></div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 18px;">
+            <input id="courseSearch"
+                   class="search-input"
+                   style="margin-bottom: 0;"
+                   type="text"
+                   placeholder="Filter by course code, title, or department..." />
+
+            <select id="deptFilter"
+                    style="border: 4px double rgb(127, 26, 31); border-radius: 10px; padding: 10px 14px; background-color: rgb(245, 238, 226); color: rgb(127, 26, 31); font-size: 15px;">
+                <option value="">All Departments</option>
+                <option th:each="dept : ${departments}"
+                        th:value="${dept.deptName}"
+                        th:text="${dept.deptName}"></option>
+            </select>
+        </div>
+
+        <div class="table-wrapper">
+            <table id="coursesTable" border="1">
+                <thead>
+                    <tr>
+                        <th>Course Code</th>
+                        <th>Course Title</th>
+                        <th>Credit Units</th>
+                        <th>Department</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="course : ${courses}">
+                        <td class="code-cell">
+                            <a th:href="@{/AETSS/studentMG/courses/{code}(code=${course.courseCode})}"
+                               th:text="${course.courseCode}">CPE301</a>
+                        </td>
+                        <td>
+                            <a th:href="@{/AETSS/studentMG/courses/{code}(code=${course.courseCode})}"
+                               th:text="${course.courseTitle}">Digital Systems Design</a>
+                        </td>
+                        <td class="num-cell" th:text="${course.creditUnits}">3</td>
+                        <td>
+                            <a th:if="${course.department != null}"
+                               th:href="@{/AETSS/studentMG/departments/{id}(id=${course.department.deptId})}"
+                               th:text="${course.department.deptName}">Computer Engineering</a>
+                            <span th:if="${course.department == null}">Unassigned</span>
+                        </td>
+                        <td class="action-cell">
+                            <a class="btn-edit" th:href="@{/AETSS/studentMG/courses/{code}(code=${course.courseCode})}">Details</a>
+                            <a class="btn-edit" th:href="@{/AETSS/studentMG/courses/edit/{code}(code=${course.courseCode})}">Edit</a>
+                            <a class="btn-remove" th:href="@{/AETSS/studentMG/courses/delete/{code}(code=${course.courseCode})}">Delete</a>
+                        </td>
+                    </tr>
+                    <tr data-empty-row="true" th:if="${#lists.isEmpty(courses)}">
+                        <td colspan="5" style="text-align: center;">No courses found.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="goback">
+            <a th:href="@{/AETSS}">> Go Back</a>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments :: footer}"></div>
+    <script th:src="@{/js/academic.js}"></script>
+</body>
+</html>

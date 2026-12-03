@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETSS | Departments</title>
+    <link rel="stylesheet" th:href="@{/css/fragment.css}" />
+    <link rel="stylesheet" th:href="@{/css/departments.css}" />
+</head>
+<body>
+    <div th:replace="~{fragments :: navbar}"></div>
+
+    <div class="dept-container">
+        <div class="page-top">
+            <div>
+                <h1 class="page-title">DEPARTMENTS</h1>
+                <p class="page-subtitle">Browse departments, view enrolled students, or add a new department.</p>
+            </div>
+
+            <div class="top-actions">
+                <div class="total-badge">
+                    <span class="badge-label">Showing</span>
+                    <span class="badge-count" th:text="${#lists.size(departments)}">0</span>
+                </div>
+                <a class="add-student-btn" th:href="@{/AETSS/studentMG/departments/add}">+ Create Department</a>
+            </div>
+        </div>
+
+        <div th:if="${successMessage}" class="alert-success" th:text="${successMessage}"></div>
+        <div th:if="${errorMessage}" class="alert-error" th:text="${errorMessage}"></div>
+
+        <input id="deptSearch"
+               class="search-input"
+               type="text"
+               placeholder="Filter by ID, department name, or faculty..." />
+
+        <div class="table-wrapper">
+            <table id="departmentsTable" border="1">
+                <thead>
+                    <tr>
+                        <th>Dept ID</th>
+                        <th>Department Name</th>
+                        <th>Faculty</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="dept : ${departments}">
+                        <td class="code-cell">
+                            <a th:href="@{/AETSS/studentMG/departments/{id}(id=${dept.deptId})}"
+                               th:text="${dept.deptId}">1</a>
+                        </td>
+                        <td>
+                            <a th:href="@{/AETSS/studentMG/departments/{id}(id=${dept.deptId})}"
+                               th:text="${dept.deptName}">Computer Engineering</a>
+                        </td>
+                        <td th:text="${dept.faculty}">Engineering</td>
+                        <td class="action-cell">
+                            <a class="btn-edit" th:href="@{/AETSS/studentMG/departments/{id}(id=${dept.deptId})}">Details</a>
+                            <a class="btn-edit" th:href="@{/AETSS/studentMG/departments/edit/{id}(id=${dept.deptId})}">Edit</a>
+                            <a class="btn-remove" th:href="@{/AETSS/studentMG/departments/delete/{id}(id=${dept.deptId})}">Delete</a>
+                        </td>
+                    </tr>
+                    <tr data-empty-row="true" th:if="${#lists.isEmpty(departments)}">
+                        <td colspan="4" style="text-align: center;">No departments found.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="goback">
+            <a th:href="@{/AETSS}">> Go Back</a>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments :: footer}"></div>
+    <script th:src="@{/js/academic.js}"></script>
+</body>
+</html>

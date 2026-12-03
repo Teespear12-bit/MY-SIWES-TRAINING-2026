@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETSS | Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/fragment.css}" href="fragment.css" />
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}" href="dashboard.css" />
+</head>
+<body>
+  <div th:replace="~{fragments :: navbar}"></div>
+    <div class="dashB">
+        <h1 class="dashbrd">DASHBOARD</h1>
+        <p class="dash-subtitle">Overview of student enrollment across levels and recent registrations.</p>
+
+        <div class="Allnum">
+            <div class="DBox">
+                <div class="category">Total Students</div>
+                <div class="number" th:text="${totalStudents ?: 0}">0</div>
+            </div>
+
+            <div class="DBox">
+                <div class="category">100LVL</div>
+                <div class="number" th:text="${count100 ?: 0}">0</div>
+            </div>
+
+            <div class="DBox">
+                <div class="category">200LVL</div>
+                <div class="number" th:text="${count200 ?: 0}">0</div>
+            </div>
+
+            <div class="DBox">
+                <div class="category">300LVL</div>
+                <div class="number" th:text="${count300 ?: 0}">0</div>
+            </div>
+
+            <div class="DBox">
+                <div class="category">400LVL</div>
+                <div class="number" th:text="${count400 ?: 0}">0</div>
+            </div>
+
+            <div class="DBox">
+                <div class="category">500LVL</div>
+                <div class="number" th:text="${count500 ?: 0}">0</div>
+            </div>
+        </div>
+
+        <h2 class="Recentlyadded">RECENTLY ADDED STUDENTS</h2>
+
+        <div class="student_section">
+            <div class="table-wrapper">
+                <table border="1">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Level</th>
+                            <th>Dept ID</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="student, stat : ${students}" th:if="${stat.index < 5}">
+                            <td th:text="${student.id}">230404</td>
+                            <td th:text="${student.firstName + ' ' + student.lastName}">Elisha Awotunde</td>
+                            <td th:text="${student.level}">300lvl</td>
+                            <td th:text="${student.departmentId}">101</td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(students)}">
+                            <td colspan="4" style="text-align: center;">No students registered yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="opp">
+                <h2 class="operations">Quick Actions</h2>
+                <p class="opp-desc">Manage records and department lookups</p>
+                <div class="opplinks">
+                    <div class="operation"><a th:href="@{/AETSS/studentMG/students/new}"> => Add Student</a></div>
+                    <div class="operation"><a th:href="@{/AETSS/studentMG/students}"> => View All Students</a></div>
+                    <div class="operation"><a th:href="@{/AETSS/studentMG/students/search-page}">=> Search Student</a></div>
+                    <div class="operation"><a th:href="@{/AETSS/studentMG/departments}">=> View Departments</a></div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="Recentlyadded" style="margin-top: 40px;">ACADEMIC OVERVIEW</h2>
+
+        <div class="academic_section">
+            <!-- DEPARTMENTS -->
+            <div class="academic-card">
+                <div class="card-header">
+                    <h3>Departments</h3>
+                    <span class="badge-note">( Highest Enrollment )</span>
+                </div>
+                <table border="1">
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Department Name</th>
+                            <th>Students</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="dept : ${topDepartments}">
+                            <td th:text="${dept.deptId}">101</td>
+                            <td th:text="${dept.deptName}">Computer Engineering</td>
+                            <td th:text="${dept.studentCount}">42</td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(topDepartments)}">
+                            <td colspan="3" style="text-align: center;">No departments available.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- COURSES -->
+            <div class="academic-card">
+                <div class="card-header">
+                    <h3>Popular Courses</h3>
+                    <span class="badge-note">( Most Registered )</span>
+                </div>
+                <table border="1">
+                    <thead>
+                        <tr>
+                            <th>Course Code</th>
+                            <th>Course Title</th>
+                            <th>Registered</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="course : ${topCourses}">
+                            <td th:text="${course.courseCode}">EEE 321</td>
+                            <td th:text="${course.courseTitle}">Analog Electronics</td>
+                            <td th:text="${course.registeredCount}">38</td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(topCourses)}">
+                            <td colspan="3" style="text-align: center;">No courses available.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="goback">
+            <a th:href="@{/AETSS/studentMG}"> >GO BACK</a>
+        </div>
+    </div>
+
+    <script th:src="@{/js/student.js}"></script>
+    <script th:src="@{/js/academic.js}"></script>
+</body>
+</html>

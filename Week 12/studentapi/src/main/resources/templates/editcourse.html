@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETSS | Edit Course</title>
+    <link rel="stylesheet" th:href="@{/css/fragment.css}" />
+    <link rel="stylesheet" th:href="@{/css/editform.css}" />
+</head>
+<body>
+    <div th:replace="~{fragments :: navbar}"></div>
+
+    <div class="operationarea">
+        <h1 class="heading">EDIT COURSE</h1>
+
+        <div class="container">
+            <div th:if="${errorMessage}" class="error" th:text="${errorMessage}"></div>
+
+            <form th:action="@{/AETSS/studentMG/courses/save}"
+                  th:object="${course}"
+                  method="post"
+                  novalidate>
+                <div class="field-group">
+                    <label for="courseCode">Course Code</label>
+                    <input id="courseCode"
+                           class="enter"
+                           type="text"
+                           th:field="*{courseCode}"
+                           readonly />
+                    <small class="error"
+                           th:if="${#fields.hasErrors('courseCode')}"
+                           th:errors="*{courseCode}"></small>
+                </div>
+
+                <div class="field-group">
+                    <label for="courseTitle">Course Title</label>
+                    <input id="courseTitle"
+                           class="enter"
+                           type="text"
+                           th:field="*{courseTitle}"
+                           maxlength="150"
+                           required />
+                    <small class="error"
+                           th:if="${#fields.hasErrors('courseTitle')}"
+                           th:errors="*{courseTitle}"></small>
+                </div>
+
+                <div class="field-group">
+                    <label for="creditUnits">Credit Units</label>
+                    <input id="creditUnits"
+                           class="enter"
+                           type="number"
+                           th:field="*{creditUnits}"
+                           min="1"
+                           max="6"
+                           required />
+                    <small class="error"
+                           th:if="${#fields.hasErrors('creditUnits')}"
+                           th:errors="*{creditUnits}"></small>
+                </div>
+
+                <div class="field-group">
+                    <label for="department">Department</label>
+                    <select id="department" class="enter" th:field="*{department.deptId}" required>
+                        <option value="">-- Select Department --</option>
+                        <option th:each="dept : ${departments}"
+                                th:value="${dept.deptId}"
+                                th:text="${dept.deptName}"></option>
+                    </select>
+                    <small class="error"
+                           th:if="${#fields.hasErrors('department.deptId')}"
+                           th:errors="*{department.deptId}"></small>
+                    <small class="error"
+                           th:if="${#fields.hasErrors('department')}"
+                           th:errors="*{department}"></small>
+                </div>
+
+                <button type="submit" class="add">Update Course</button>
+            </form>
+
+            <div class="goback">
+                 <a th:href="@{/AETSS/studentMG/courses}"> > Go Back</a>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments :: footer}"></div>
+    <script th:src="@{/js/academic.js}"></script>
+</body>
+</html>
