@@ -2,13 +2,8 @@ package com.siwes;
 
 import java.util.InputMismatchException;
 import java.util.Scanner;
-
-<<<<<<<< HEAD:Week 4/src/main/java/com/student/Main.java
-
-========
 import com.siwes.entities.Department;
 import com.siwes.services.StudentService;
->>>>>>>> aa5cfecbd142fa18c714b9a0b7cc9fe13e4b5cef:Week 4/src/main/java/com/siwes/Main.java
 
 public class Main {
 
