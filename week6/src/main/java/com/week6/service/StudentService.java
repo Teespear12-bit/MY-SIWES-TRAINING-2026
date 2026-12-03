@@ -1,6 +1,6 @@
-package com.week6.week6.service;
+package com.week6.service;
 
-import com.week6.week6.model.Student;
+import com.week6.model.Student;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
