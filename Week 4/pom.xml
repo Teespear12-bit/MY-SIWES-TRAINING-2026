@@ -1,10 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
+<<<<<<< HEAD
     <groupId>com.student</groupId>
     <artifactId>week4</artifactId>
+=======
+    <groupId>com.siwes</groupId>
+    <artifactId>Week4</artifactId>
+>>>>>>> aa5cfecbd142fa18c714b9a0b7cc9fe13e4b5cef
     <version>1.0-SNAPSHOT</version>
 
     <properties>
@@ -21,7 +27,7 @@
                 <configuration>
                     <archive>
                         <manifest>
-                            <mainClass>com.student.Main</mainClass>
+                            <mainClass>com.siwes</mainClass>
                         </manifest>
                     </archive>
                 </configuration>
