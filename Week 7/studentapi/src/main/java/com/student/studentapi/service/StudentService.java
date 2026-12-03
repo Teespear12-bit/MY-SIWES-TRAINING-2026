@@ -16,9 +16,14 @@ public class StudentService {
         this.studentRepository = studentRepository;
     }
 
-    public Student createStudent(Student student) {
-        student.setId(null);
-        return studentRepository.save(student);
+    public Student createStudent(StudentRequest studentRequest) {
+        Student student = new Student();
+        student.setFirstName(studentRequest.getFirstName());
+        student.setLastName(studentRequest.getLastName());
+        student.setEmail(studentRequest.getEmail());
+        student.setLevel(studentRequest.getLevel());
+        student.setDepartmentId(studentRequest.getDepartmentId());
+      return studentRepository.save(student);
     }
 
     public List<Student> getAllStudents() {
@@ -29,7 +34,7 @@ public class StudentService {
         return studentRepository.findById(id);
     }
 
-    public Optional<Student> updateStudent(Integer id, Student updated) {
+    public Optional<Student> updateStudent(Integer id, StudentRequest updated) {
         return studentRepository.findById(id).map(existing -> {
             existing.setFirstName(updated.getFirstName());
             existing.setLastName(updated.getLastName());

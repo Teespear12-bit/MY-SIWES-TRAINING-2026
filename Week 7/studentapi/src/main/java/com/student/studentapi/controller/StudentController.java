@@ -19,7 +19,7 @@ public class StudentController {
     }
 
     @PostMapping
-    public ResponseEntity<Student> createStudent(@RequestBody Student student) {
+    public ResponseEntity<Student> createStudent(@RequestBody StudentRequest student) {
         Student saved = studentService.createStudent(student);
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
@@ -38,7 +38,7 @@ public class StudentController {
 
     @PutMapping("/{id}")
     public ResponseEntity<Student> updateStudent(@PathVariable Integer id,
-                                                 @RequestBody Student student) {
+                                                 @RequestBody StudentRequest student) {
         return studentService.updateStudent(id, student)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
