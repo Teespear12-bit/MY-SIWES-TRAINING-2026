@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETSS | Department Details</title>
+    <link rel="stylesheet" th:href="@{/css/fragment.css}" />
+    <link rel="stylesheet" th:href="@{/css/detail.css}" />
+</head>
+<body>
+    <div th:replace="~{fragments :: navbar}"></div>
+
+    <div class="detail-page">
+        <div class="detail-banner">
+            <h1 class="detail-title" th:text="${department.deptName}">DEPARTMENT NAME</h1>
+            <div class="detail-meta">
+                <span>Department ID: <strong th:text="${department.deptId}">1</strong></span>
+                <span>Faculty: <strong th:text="${department.faculty}">Engineering</strong></span>
+                <span>Number of Students: <strong th:text="${studentCount}">0</strong></span>
+            </div>
+        </div>
+
+        <h2 class="roster-heading">STUDENTS IN THIS DEPARTMENT</h2>
+
+        <div class="detail-table-wrap">
+            <table id="deptStudentsTable" border="1">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Level</th>
+                        <th>Dept ID</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="stu : ${enrolledStudents}">
+                        <td th:text="${stu.firstName + ' ' + stu.lastName}">Elisha Awotunde</td>
+                        <td th:text="${stu.email}">elisha@example.com</td>
+                        <td th:text="${stu.lvl}">300LVL</td>
+                        <td th:text="${stu.departmentId}">1</td>
+                    </tr>
+                    <tr data-empty-row="true" th:if="${#lists.isEmpty(enrolledStudents)}">
+                        <td colspan="4" style="text-align: center;">No students assigned to this department yet.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="detail-actions">
+            <a class="btn-primary" th:href="@{/AETSS/studentMG/departments/edit/{id}(id=${department.deptId})}">Edit Department</a>
+            <a class="btn-secondary" th:href="@{/AETSS/studentMG/departments}">&rarr; Back to Departments</a>
+        </div>
+
+        <div th:replace="~{fragments :: goback}"></div>
+    </div>
+
+    <div th:replace="~{fragments :: footer}"></div>
+    <script th:src="@{/js/academic.js}"></script>
+</body>
+</html>

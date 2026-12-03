@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETSS | Edit Department</title>
+    <link rel="stylesheet" th:href="@{/css/fragment.css}" />
+    <link rel="stylesheet" th:href="@{/css/editform.css}" />
+</head>
+<body>
+    <div th:replace="~{fragments :: navbar}"></div>
+
+    <div class="operationarea">
+        <h1 class="heading">EDIT DEPARTMENT</h1>
+
+        <div class="container">
+            <div th:if="${errorMessage}" class="error" th:text="${errorMessage}"></div>
+
+            <form th:action="@{/AETSS/studentMG/departments/save}"
+                  th:object="${department}"
+                  method="post"
+                  novalidate>
+                <input type="hidden" th:field="*{deptId}" />
+
+                <div class="field-group">
+                    <label for="deptName">Department Name</label>
+                    <input id="deptName"
+                           class="enter"
+                           type="text"
+                           th:field="*{deptName}"
+                           maxlength="100"
+                           required />
+                    <small class="error"
+                           th:if="${#fields.hasErrors('deptName')}"
+                           th:errors="*{deptName}"></small>
+                </div>
+
+                <div class="field-group">
+                    <label for="faculty">Faculty</label>
+                    <input id="faculty"
+                           class="enter"
+                           type="text"
+                           th:field="*{faculty}"
+                           maxlength="80"
+                           required />
+                    <small class="error"
+                           th:if="${#fields.hasErrors('faculty')}"
+                           th:errors="*{faculty}"></small>
+                </div>
+
+                <button type="submit" class="add">Update Department</button>
+            </form>
+
+        <div class="goback">
+            <a th:href="@{/AETSS/studentMG/departments}">> Go Back</a>
+        </div>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments :: footer}"></div>
+    <script th:src="@{/js/academic.js}"></script>
+</body>
+</html>
