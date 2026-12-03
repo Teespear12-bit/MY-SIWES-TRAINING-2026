@@ -93,12 +93,12 @@ public class StudentManager {
             if (nameMatch || departmentMatch) {
                 foundText += "ID #" + s.id + " - " + s.name + " (" + s.department + ")\n";
                 found = true;
+                 System.out.println(foundText);
             }
         }
 
-        if (found) {
-            System.out.println(foundText);
-        } else {
+   
+            if (!found) {
             System.out.println("No matching student found.");
         }
     }
@@ -109,8 +109,7 @@ public class StudentManager {
         int updateId = Integer.parseInt(scanner.nextLine().trim());
         boolean updated = false;
 
-        for (int i = 0; i < students.size(); i++) {
-            Student s = students.get(i);
+        for (Student s : students) {
             if (s.id == updateId) {
                 System.out.print("Enter New Name (" + s.name + "): ");
                 String newName = scanner.nextLine().trim();
@@ -142,15 +141,15 @@ public class StudentManager {
         int deleteId = Integer.parseInt(scanner.nextLine().trim());
         boolean deleted = false;
 
-        for (int i = 0; i < students.size(); i++) {
-            Student s = students.get(i);
+        for (Student s : students) {
             if (s.id == deleteId) {
-                students.remove(i);
+                students.remove(s);
                 System.out.println("Student with ID #" + deleteId + " has been deleted successfully!");
                 deleted = true;
                 break;
             }
         }
+
 
         if (!deleted) {
             System.out.println("Student with ID #" + deleteId + " was not found.");
